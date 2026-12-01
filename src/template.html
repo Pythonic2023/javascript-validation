@@ -6,6 +6,42 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <form novalidate>
+        <p>
+        <div class="row">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" data-id="email">
+            <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="row">
+            <label for="country">Country</label>
+            <select name="country" id="select-country">
+                <option value="USA">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="Mexico">Mexico</option>
+            </select>
+            <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="row">
+            <label for="postal">Postal Code</label>
+            <input type="number" name="postal" id="postal" data-id="postal">
+            <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="row" data-id="password-row">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" data-id="password">
+            <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="row" data-id="confirm-password-row">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" name="confirm-password" id="confirm-password" data-id="confirm-password">
+            <span class="error" aria-live="polite"></span>
+        </div>
+        
+    </form>
 </body>
 </html>
