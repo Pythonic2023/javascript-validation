@@ -10,7 +10,7 @@
         <p>
         <div class="row">
             <label for="email">Email</label>
-            <input type="email" name="email" id="email" data-id="email">
+            <input type="email" name="email" id="email" data-id="email-input" minlength="8">
             <span class="error" aria-live="polite"></span>
         </div>
 
@@ -26,19 +26,19 @@
 
         <div class="row">
             <label for="postal">Postal Code</label>
-            <input type="number" name="postal" id="postal" data-id="postal">
+            <input type="number" name="postal" id="postal" data-id="postal-input">
             <span class="error" aria-live="polite"></span>
         </div>
 
-        <div class="row" data-id="password-row">
+        <div class="row" data-id="password">
             <label for="password">Password</label>
-            <input type="password" name="password" id="password" data-id="password">
+            <input type="password" name="password" id="password" data-id="password-input" minlength="10">
             <span class="error" aria-live="polite"></span>
         </div>
 
-        <div class="row" data-id="confirm-password-row">
+        <div class="row" data-id="confirm-password">
             <label for="confirm-password">Confirm Password</label>
-            <input type="password" name="confirm-password" id="confirm-password" data-id="confirm-password">
+            <input type="password" name="confirm-password" id="confirm-password" data-id="confirm-password-input" minlength="10">
             <span class="error" aria-live="polite"></span>
         </div>
         
