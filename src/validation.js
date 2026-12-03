@@ -9,14 +9,22 @@ const validationObject = {
             if(!this.checkEmailAtSign(input, span)) return;
             
         } else if (id === "password-input" || id === "confirm-password-input"){
-            if(!this.checkMinimumCharacters(input, span));
-            if(!this.hasSpecialCharacter(input, span));
+            if(!this.checkMinimumCharacters(input, span)) return;
+            if(!this.hasSpecialCharacter(input, span)) return;
+        }
+    },
+
+    checkInputLength(input, span){
+        if(input.value.length === 0){
+            span.textContent = "";
+            return true;
         }
     },
 
     checkEmailAtSign(input, span){
         const atSign = "@";
         if(input.value.search(atSign) === -1){
+            if(this.checkInputLength(input, span)) return;
             const mustContainAtSignError = "Must contain '@' sign";
             span.textContent = mustContainAtSignError;
             return false;
@@ -33,6 +41,7 @@ const validationObject = {
         }
 
         if (input.validity.tooShort){
+            if(this.checkInputLength(input, span)) return;
             const tooShortError =  `Needs to be ${input.minLength} characters`;
             span.textContent = tooShortError;
             return false;
@@ -46,6 +55,7 @@ const validationObject = {
             span.textContent = "";
             return true;
         } else {
+            if(this.checkInputLength(input, span)) return;
             const needSpecialCharacterError = "Please use !,@,#,$,%,^,&,* in password";
             span.textContent = needSpecialCharacterError;
             return false;
