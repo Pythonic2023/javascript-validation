@@ -16,9 +16,11 @@ const validationObject = {
 
     checkInputLength(input, span){
         if(input.value.length === 0){
+            input.setCustomValidity("");
             span.textContent = "";
             return true;
         }
+        return false;
     },
 
     checkEmailAtSign(input, span){
@@ -26,6 +28,7 @@ const validationObject = {
         if(input.value.search(atSign) === -1){
             if(this.checkInputLength(input, span)) return;
             const mustContainAtSignError = "Must contain '@' sign";
+            input.setCustomValidity(mustContainAtSignError);
             span.textContent = mustContainAtSignError;
             return false;
         } else {
@@ -43,6 +46,7 @@ const validationObject = {
         if (input.validity.tooShort){
             if(this.checkInputLength(input, span)) return;
             const tooShortError =  `Needs to be ${input.minLength} characters`;
+            input.setCustomValidity(tooShortError);
             span.textContent = tooShortError;
             return false;
         }
@@ -57,9 +61,10 @@ const validationObject = {
         } else {
             if(this.checkInputLength(input, span)) return;
             const needSpecialCharacterError = "Please use !,@,#,$,%,^,&,* in password";
+            input.setCustomValidity(needSpecialCharacterError);
             span.textContent = needSpecialCharacterError;
             return false;
-        } 
+        }
     },
 
 }
