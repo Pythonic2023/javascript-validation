@@ -7,10 +7,12 @@ const validationObject = {
         if (id === "email-input"){
             if(!this.checkMinimumCharacters(input, span)) return;
             if(!this.checkEmailAtSign(input, span)) return;
-            
         } else if (id === "password-input" || id === "confirm-password-input"){
             if(!this.checkMinimumCharacters(input, span)) return;
             if(!this.hasSpecialCharacter(input, span)) return;
+        } else if (id === "postal-input"){
+            if(!this.isPostal(input, span)) return;
+            if (!this.checkMinimumCharacters(input, span)) return;
         }
     },
 
@@ -19,8 +21,9 @@ const validationObject = {
             input.setCustomValidity("");
             span.textContent = "";
             return true;
+        } else {
+            return false;
         }
-        return false;
     },
 
     checkEmailAtSign(input, span){
@@ -32,6 +35,7 @@ const validationObject = {
             span.textContent = mustContainAtSignError;
             return false;
         } else {
+            input.setCustomValidity("");
             return true;
         }
     },
@@ -45,7 +49,7 @@ const validationObject = {
 
         if (input.validity.tooShort){
             if(this.checkInputLength(input, span)) return;
-            const tooShortError =  `Needs to be ${input.minLength} characters`;
+            const tooShortError =  `Needs to be atleast ${input.minLength} characters`;
             input.setCustomValidity(tooShortError);
             span.textContent = tooShortError;
             return false;
@@ -63,6 +67,27 @@ const validationObject = {
             const needSpecialCharacterError = "Please use !,@,#,$,%,^,&,* in password";
             input.setCustomValidity(needSpecialCharacterError);
             span.textContent = needSpecialCharacterError;
+            return false;
+        }
+    },
+
+    isPostal(input, span){
+        const areaCodeObject = {
+            "canada": /^[a-z][0-9][a-z][0-9][a-z][0-9]$/,
+            "usa": /^\d{5}$/,
+            "mexico": /^\d{5}$/,
+        }
+        const selectValue = document.querySelector(`[data-id=country]`).value;
+        input.setCustomValidity("");
+        if (input.value.match(areaCodeObject[selectValue])){
+            console.log("match")
+            span.textContent = "";
+            return true;
+        } else {
+            if (this.checkInputLength(input, span)) return;
+            const errorMessage = "Must be valid postal code";
+            input.setCustomValidity(errorMessage);
+            span.textContent = errorMessage;
             return false;
         }
     },

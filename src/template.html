@@ -16,17 +16,17 @@
 
         <div class="row">
             <label for="country">Country</label>
-            <select name="country" id="select-country">
-                <option value="USA">United States</option>
-                <option value="Canada">Canada</option>
-                <option value="Mexico">Mexico</option>
+            <select name="country" id="select-country" data-id="country">
+                <option value="usa"">United States</option>
+                <option value="canada" data-id="Canada">Canada</option>
+                <option value="mexico">Mexico</option>
             </select>
             <span class="error" aria-live="polite"></span>
         </div>
 
         <div class="row">
             <label for="postal">Postal Code</label>
-            <input type="number" name="postal" id="postal" data-id="postal-input">
+            <input type="text" minlength="5" name="postal" id="postal" data-id="postal-input">
             <span class="error" aria-live="polite"></span>
         </div>
 
