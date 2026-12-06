@@ -5,11 +5,15 @@ const validationObject = {
         const input = document.querySelector(`[data-id=${id}]`);
         const span = document.querySelector(`[data-id=${id}]` + " + span");
         if (id === "email-input"){
-            if(!this.checkMinimumCharacters(input, span)) return;
+            if(!this.checkMinimumCharacters(input, span)) return false;
             if(!this.checkEmailAtSign(input, span)) return;
-        } else if (id === "password-input" || id === "confirm-password-input"){
+        } else if (id === "password-input"){
             if(!this.checkMinimumCharacters(input, span)) return;
             if(!this.hasSpecialCharacter(input, span)) return;
+        } else if (id === "confirm-password-input"){
+            if(!this.checkMinimumCharacters(input, span)) return;
+            if(!this.hasSpecialCharacter(input, span)) return;
+            if(!this.passwordCompare(input, span)) return;
         } else if (id === "postal-input"){
             if(!this.isPostal(input, span)) return;
             if (!this.checkMinimumCharacters(input, span)) return;
@@ -71,13 +75,32 @@ const validationObject = {
         }
     },
 
+    passwordCompare(input, span){
+        const passwordField = document.querySelector(`[data-id="password-input"]`).value;
+        const confirmPasswordField = input.value;
+        input.setCustomValidity("");
+
+        if (passwordField === confirmPasswordField){
+            input.setCustomValidity("");
+            span.textContent = "";
+            return true;
+        } else {
+            if(this.checkInputLength(input, span)) return;
+            const matchError = "Passwords must match";
+            input.setCustomValidity(matchError);
+            span.textContent = matchError;
+            return false;
+        }
+        
+    },
+
     isPostal(input, span){
         const areaCodeObject = {
             "canada": /^[a-z][0-9][a-z][0-9][a-z][0-9]$/,
             "usa": /^\d{5}$/,
             "mexico": /^\d{5}$/,
         }
-        const selectValue = document.querySelector(`[data-id=country]`).value;
+        const selectValue = document.querySelector(`[data-id="country"]`).value;
         input.setCustomValidity("");
         if (input.value.match(areaCodeObject[selectValue])){
             console.log("match")
