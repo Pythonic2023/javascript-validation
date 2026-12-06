@@ -5,7 +5,7 @@ const validationObject = {
         const input = document.querySelector(`[data-id=${id}]`);
         const span = document.querySelector(`[data-id=${id}]` + " + span");
         if (id === "email-input"){
-            if(!this.checkMinimumCharacters(input, span)) return false;
+            if(!this.checkMinimumCharacters(input, span)) return;
             if(!this.checkEmailAtSign(input, span)) return;
         } else if (id === "password-input"){
             if(!this.checkMinimumCharacters(input, span)) return;
