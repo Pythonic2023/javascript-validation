@@ -1,7 +1,65 @@
-form {
-    max-width: 30vw;
+body {
+    display: grid;
+    height: 100vh;
+    grid-template-rows: 0.5fr 2fr;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+        "header"
+        "form";
+    justify-content: center;
 }
 
-p * {
-    display: block;
+.title {
+    justify-self: center;
+    grid-area: header;
+}
+
+div {
+    display: grid;
+    grid-template-areas: 
+    "label input";
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    position: relative;
+    gap: 0.5rem;
+}
+
+.row {
+    margin-bottom: 1rem;
+}
+
+.row label {
+    grid-area: label;
+    margin-right: auto;
+    width: max-content;
+}
+
+.row input {
+    grid-area: input;
+    margin-right: 1rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+}
+
+.error {
+    position: absolute;
+    left: 100%;
+    width: max-content;
+}
+
+#select-country {
+    margin-right: auto;
+}
+
+input:user-invalid + span {
+    border: 2px solid rgb(255, 121, 121);
+    border-radius: 10px;
+    background-color: rgb(255, 0, 0, 0.35);
+}
+
+input:user-valid {
+    background-color: rgb(0, 255, 3, 0.3);
 }

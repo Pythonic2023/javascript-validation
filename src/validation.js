@@ -33,6 +33,7 @@ const validationObject = {
     checkEmailAtSign(input, span){
         const atSign = "@";
         if(input.value.search(atSign) === -1){
+            input.checkValidity();
             if(this.checkInputLength(input, span)) return;
             const mustContainAtSignError = "Must contain '@' sign";
             input.setCustomValidity(mustContainAtSignError);
